@@ -1,35 +1,37 @@
 ---
 name: mechanism-discovery
-description: 用于计算生物学开放探索、公共数据再分析、遗传扰动、单细胞、多组学、动力学研究和论文证据审查。用户希望自由探索 biological insight、追问 why/how、解释反常结果、纯计算检验机制或将零散现象发展成论文主线时使用。适合长期 goal 和接续已有分析。单纯翻译、画图或复述论文时不启动完整流程。
+description: Use for open-ended computational biology, public data reanalysis, genetic perturbations, single-cell and multi-omics studies, kinetic modeling, and critical review of manuscript evidence. Apply when asked to discover biological insights, explain unexpected observations, test mechanisms computationally, or develop scattered results into a coherent research argument. Supports long-running goals and resumed projects. Skip the full workflow for simple translation, plotting, or paper summaries.
 ---
 
-# 从规律到机制
+# From observations to mechanisms
 
-目标是找到一个重要且可被数据推翻的解释，明确它解释了多少现象、在哪些条件下失效。尊重用户的研究范围和资源预算。用户只要评议时限于评议。获得探索授权后主动执行可行分析，发现、富集、文献相容、提出假说、写出下一步计划都只是中间结果。
+Seek an important, falsifiable explanation. Quantify how much it explains and where it fails. Respect the user's scope and resource limits. For review-only requests, give an assessment. When authorized to investigate, run feasible analyses. Treat discovery, enrichment, agreement with prior literature, hypotheses, and proposed next steps as intermediate results.
 
-## 开始或恢复
+## Start or resume
 
-先读项目说明、已有结果、失败记录和数据字典，确认实际可运行的代码、样本、版本与重复单位。已有项目沿用其目录和复算入口。长期任务在项目分析目录维护 research_log.md 或等价记录，按轮追加，恢复时先读它。每条线标记发现中、检验中、已支持、被反驳、无法区分或已归档。写清已看过哪些验证集。不要每轮重新筛榜。
+Read project instructions, existing findings, failed attempts, and data dictionaries. Check which code runs, which samples are available, which versions were used, and which units are independent. Follow the project's directory structure and reproduction workflow.
 
-用一句话写清生物学矛盾和解释它的价值。检索原始论文、补充材料和公开数据，查最相近结果、相反证据和适用条件。记录 DOI、数据编号、已有结论和本项目能增加的知识。无法检索时标记新颖性未核实。优先推进重要、可靠、已有数据能区分机制的主线，保存其余候选。用户要求广泛探索时分别追踪各线，避免最强效应独占资源。
+For extended projects, maintain `research_log.md` or its equivalent in the analysis directory. Read it before resuming. Append one entry per round. Track each lead as exploring, testing, supported, refuted, unresolved, or archived. Record which validation datasets have already been examined. Resume from the last decision instead of repeating the initial screen.
 
-## 每轮必须形成决策
+State the biological puzzle and why it matters in one sentence. Search primary papers, supplements, and public datasets for the closest prior result, contradictory evidence, and conditions under which each holds. Record DOIs, accessions, established findings, and the knowledge this project could add. If search is unavailable, mark novelty as unverified. Prioritize consequential, reproducible leads for which available data distinguish mechanisms. Preserve alternatives. For broad discovery requests, track multiple lines of inquiry so the largest effect does not crowd out the others.
 
-1. **复算现象。** 从输入重建关键数字，明确分母、方向、单位、时间、实际可测范围和缺失原因。报告独立单位数、效应量和区间。核查批次、测序深度、组成、存活选择、共享对照、离群点及多重筛选。单细胞数量不能替代供者或独立实验。估计噪声上限，区分未检出和有能力排除。
-2. **让解释发生分歧。** 写出最强生物学解释、可信竞争解释和可能制造同一结果的观测过程。明确干预、直接读出、中介、终点与混杂。先记录各模型在同一条件下预期的方向、大小、时序或消失条件，再打开未看过的数据。已探索的结果如实标明事后分析。
-3. **选最能改变结论的检验并执行。** 读 [机制研究范式](references/designs.md) 选合适设计。优先找两个机制预期相反或一个预期消失的条件。找不到直接测量时查外部功能筛选、天然缺陷、独立时间序列或推导数量界限。用独立阳性对照确认读出灵敏度，加入最易混淆的阴性对照。仅增加同类相关图通常没有增量。
-4. **更新判断。** 在同一可测集合、相同误差口径和验证拆分下比较模型。报告支持、反例、剩余效应和无法辨识项。多机制可并存。对关键异常追查技术来源及生物学边界。若反证成立，改写预测、收窄主张或淘汰该线，保留失败结果。别为恢复显著性更换终点。
-5. **独立挑战。** 按问题留出整项研究、供者、细胞背景、复合物或时间段。特征筛选、阈值、拟合与调参留在发现集。用未参与发现的读出对方向、效应大小或分布作预测，比较简易基线和结构匹配的随机对照。复用同一批数据的多个数据库只算一个来源。看过后再调参的数据标记为探索性，另寻验证。外推失败时先检验可比性和功效，再判断机制范围。
-6. **按审稿意见重跑。** 写出一个最可能推翻主结论的具体质疑，优先运行能回答它的分析。记录结果如何改变主张。若仍有可获得且能明显改变结论的证据，在本次授权范围内立即进入下一轮。主线已被否定且任务允许继续自由探索时，转向有信息量的反常结果或下一候选。
+## Make a decision in every round
 
-每轮记录字段为「问题｜已知与新增｜解释及预期｜数据和拆分｜实际执行命令及产物｜结果和误差｜最强反证｜判断变化｜下一个能改变判断的检验」。计划与已完成分列。遇到资源限制先做小规模可行性检查，保存可恢复位置，明确剩余工作。
+1. **Reproduce the observation.** Recalculate key values from the inputs. Define denominators, direction, units, timing, coverage, and reasons for missingness. Report independent sample counts, effect sizes, and uncertainty. Check batch, sequencing depth, composition, survival, shared controls, outliers, and multiple testing. Count donors or independent experiments separately from cells. Estimate the noise ceiling and distinguish failure to detect an effect from evidence that excludes a meaningful effect.
+2. **Find where explanations diverge.** Specify the strongest biological explanation, a credible rival, and an observation process that could produce the same pattern. Identify the intervention, direct measurements, mediators, endpoints, and confounders. Before opening unseen data, record the direction, magnitude, timing, or disappearance of the effect predicted by each model. Label post hoc analyses explicitly.
+3. **Run the test most likely to change the conclusion.** Consult [Research designs](references/designs.md). Prefer conditions where predictions have opposite signs or only one model predicts that the effect disappears. If a direct measurement is missing, seek external functional screens, naturally occurring defects, independent time series, or quantitative bounds. Check sensitivity with independent positive controls and include a negative control that closely resembles the suspected confounder. Additional plots of the same association rarely resolve the question.
+4. **Update the claim.** Compare models on the same measurable subset with consistent error metrics and validation splits. Report support, counterexamples, residual effects, and parameters that remain unidentified. Allow multiple mechanisms to coexist. Investigate whether anomalies reflect technical artifacts or biological boundaries. When evidence contradicts a hypothesis, revise its predictions, narrow the claim, or drop the lead. Keep failed results. Never switch endpoints to recover significance.
+5. **Test independent predictions.** Hold out whole studies, donors, cell backgrounds, complexes, or time intervals as appropriate. Keep feature selection, thresholds, fitting, and tuning inside the discovery set. Predict signs, magnitudes, or distributions for unused readouts. Compare simple baselines and random controls that preserve relevant structure. Count databases that reuse the same samples as one source. Once a validation result informs tuning, label it exploratory and seek fresh evidence. If transfer fails, check comparability and power before narrowing the mechanism's scope.
+6. **Act on the strongest reviewer objection.** Write down the specific criticism most likely to overturn the conclusion. Run the best available analysis to address it and record how the result changes the claim. If another accessible test could materially change the conclusion, begin the next round within the authorized scope. If the main hypothesis fails and open exploration is authorized, pursue an informative exception or the next candidate.
 
-## 结束前的判断
+For each round record the question, prior and new knowledge, competing predictions, data and splits, executed commands and outputs, estimates and uncertainty, strongest counterevidence, decision, and next discriminating test. Separate planned work from completed work. When resources are limited, run a feasibility check and save a checkpoint with the remaining work.
 
-逐项核查重要性和文献增量、复现、竞争机制分歧、独立预测、反例与边界、最小复算。对仍有可行补救的缺口先补做。问自己「如果用户现在说继续，哪项分析最可能推翻我的解释？」有明确可行答案就去做。停止条件如下。
+## Decide when to stop
 
-- 支持充分。已有证据回答限定范围内的问题，新增可行检验预计不会实质改变核心判断。明确最高证据层级为现象、稳健规律、支持某机制或可识别的因果效应。因果措辞写明识别假设。预测成功不等同于中介已证实。
-- 反证或不可辨识。列出哪些解释仍给出相同预测、尝试过的替代数据、可报告的定量边界，以及能打破等价的最少额外信息。若仍有其他授权方向则继续。可靠阴性和规律失效条件也可成为主结论。
-- 用户限定的预算、范围或真实访问限制已到。交付阶段成果和恢复入口，明确未完成项。不要承诺期刊录用、自动后台运行或为填满版面无限追加分析。
+Check significance to the field, novelty, reproducibility, competing predictions, independent tests, counterexamples, scope, and a minimal reproduction path. Address feasible gaps first. Ask what analysis you would run if the user said “keep going.” If it could materially change the conclusion and is feasible within scope, run it now.
 
-交付简短研究故事，依次讲清矛盾、发现、为什么、如何区分、最强反证、还剩什么。主图按论点组织，每幅写明解决了哪项争议，给出关键数字、样本单位和复算位置。项目允许时保留输入版本、分析脚本、参数、随机种子、结果表和单一复算命令，实际重跑关键结论。用户只要探索结果时无需撰写完整论文。
+- **Evidence answers the scoped question.** Further feasible tests are unlikely to change the main conclusion. State the strongest supported level of inference, from observation or robust pattern to support for a mechanism or an identifiable causal effect. State assumptions behind causal language. Predictive success alone does not establish mediation.
+- **Evidence refutes the hypothesis or cannot distinguish alternatives.** Explain which predictions remain equivalent, which alternatives were tried, what bounds hold, and the minimum additional information needed to distinguish them. Continue other authorized leads where feasible. Well-supported negative findings and limits of a pattern can become the central result.
+- **A real limit has been reached.** If scope, budget, or access prevents progress, deliver the checkpoint, results, and unresolved items. Avoid promises of publication or background execution. Stop adding analyses once they no longer address a scientific uncertainty.
+
+Deliver a concise account of the puzzle, finding, proposed explanation, distinguishing tests, strongest counterevidence, and remaining uncertainty. Organize figures by claim. State what each resolves, with key estimates, independent units, and reproduction instructions. Where permitted, preserve input versions, scripts, parameters, seeds, result tables, and a single reproduction command. Rerun the key findings. For exploratory requests, a full manuscript is optional.
