@@ -1,13 +1,13 @@
-# 使用示例
+# Example prompts
 
-## 从扰动筛选追到机制
+## Explain a perturbation screen
 
-> 使用 $mechanism-discovery 分析当前目录的 Perturb-seq 数据。为什么部分抑制生长的扰动伴随谱系程序增强？比较一般生长抑制、选择性存活和细胞状态改变的预测。自行寻找独立读出和关键阴性对照。若不能区分，量化哪些解释仍与数据相容。
+> Use $mechanism-discovery to analyze the Perturb-seq data in this directory. Why do only some growth-limiting perturbations increase lineage-associated RNA expression? Compare the predictions of general growth inhibition, selective survival, and cell-state transitions. Look for independent measurements and informative negative controls. If the mechanisms remain indistinguishable, quantify which explanations are still compatible with the data.
 
-## 从时间序列解释动力学
+## Explain the dynamics of a time series
 
-> 使用 $mechanism-discovery 解释多组学时间序列中合成通量与存量变化不同步的原因。统一量纲，用最简单的质量平衡模型建立基线，留出时间段验证预测。追查偏离模型的过程，说明哪些参数可以独立识别。
+> Use $mechanism-discovery to explain why synthesis rates and molecular abundance change at different times in this multi-omics time series. Harmonize the units and start with a simple mass-balance model. Hold out a time interval to test predictions. Investigate systematic departures from the model and identify which parameters the data can estimate independently.
 
-## 接续已有工作
+## Resume an existing project
 
-> 使用 $mechanism-discovery 阅读 research_log.md，找出最可能推翻主结论的质疑，先执行当前可行的验证。保留失败记录和数据拆分。若主线被否定，继续评估下一条候选，最后给出判断变化和复算命令。
+> Use $mechanism-discovery to read research_log.md and identify the objection most likely to overturn the main conclusion. Run the strongest feasible test first. Preserve failed analyses and data splits. If the main hypothesis fails, pursue the next promising lead. Explain how the evidence changed the conclusion and provide the commands needed to reproduce the results.
