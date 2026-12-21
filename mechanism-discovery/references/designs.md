@@ -1,23 +1,23 @@
-# 五种可组合的机制检验
+# Five research designs for testing mechanisms
 
-按缺口选用。每轮优先取一个能改变结论的设计。以下 DOI 是研究范例，具体事实回查原文。
+Choose a design that addresses the main gap in the evidence. Combine designs when they answer different questions. Prioritize the test most likely to change the conclusion. The papers below illustrate the reasoning. Check original sources before relying on specific findings.
 
-| 范式 | 什么时候用 | 关键检验和范例 |
+| Design | When to use it | Discriminating test and example |
 |---|---|---|
-| 天然实验和竞争机制 | 多个过程会产生同一终点 | 找到只破坏其中一个过程的遗传背景或序列条件。Supek & Lehner, Nature 2015，对比 MMR 缺失和 POLE 校对缺陷（10.1038/nature14173）。Lindeboom 等，Nat Genet 2016，用下游 AUG 阅读框区分 NMD 逃逸机制（10.1038/ng.3664）。 |
-| 跨数据连接 | 中间程序和最终性状分开测量 | 用共同扰动连接，先验证背景适用性，再预测独立结果的符号。Ota 等，Nature 2026，将 K562 程序连接到人群红细胞性状（10.1038/s41586-025-09866-3）。检查多效性和方向定义。 |
-| 动力学反演 | 只有横截面，终点混合了多个过程 | 为各机制推导完整分布、时间依赖或上下界，模拟参数回收和失效条件。Watson 等，Science 2020，用克隆频率分布约束选择和漂变（10.1126/science.aay9333）。 |
-| 独立技术验证中间过程 | 直接过程缺测，终点有多种来源 | 另找直接测量候选过程的实验，与终点按位置、时间或扰动对齐。Sabarinathan 等，Nature 2016，用 XR-seq 检验突变热点的修复低谷（10.1038/nature17661）。一个过程成立仍可有其他贡献。 |
-| 守恒和最优化 | 多个变量受同一资源限制 | 用质量平衡、动力学和已知常数同时预测多个未拟合读出。比较无最优化假设的基线，检查系统偏差。Hu 等，Nat Commun 2020（10.1038/s41467-020-18948-x）。 |
+| Natural experiments | Several processes produce the same endpoint | Find a genetic background or sequence feature that selectively disrupts one process. Supek & Lehner, *Nature* (2015), compared mismatch repair loss with POLE proofreading defects ([10.1038/nature14173](https://doi.org/10.1038/nature14173)). Lindeboom et al., *Nature Genetics* (2016), used downstream AUG reading frames to test explanations for escape from nonsense-mediated decay ([10.1038/ng.3664](https://doi.org/10.1038/ng.3664)). |
+| Linking datasets | Different studies measure intermediate programs and final traits | Align shared perturbations, establish that the biological contexts are comparable, then predict the direction of independent effects. Ota et al., *Nature* (2026), linked K562 programs to human red blood cell traits ([10.1038/s41586-025-09866-3](https://doi.org/10.1038/s41586-025-09866-3)). Check pleiotropy and effect orientation. |
+| Inferring dynamics | A snapshot combines several processes | Derive distributions, time dependence, or bounds for each mechanism. Simulate parameter recovery and failure conditions. Watson et al., *Science* (2020), used clone frequency distributions to constrain selection and drift ([10.1126/science.aay9333](https://doi.org/10.1126/science.aay9333)). |
+| Independent measurement | A candidate process is unobserved and several processes could explain the endpoint | Find a direct assay and align observations by location, time, or perturbation. Sabarinathan et al., *Nature* (2016), used XR-seq to test for reduced repair at mutation hotspots ([10.1038/nature17661](https://doi.org/10.1038/nature17661)). Evidence for one process leaves room for others. |
+| Conservation laws and optimization | Several quantities share a resource constraint | Use mass balance, kinetics, and known constants to predict several measurements excluded from fitting. Compare a baseline without the optimization assumption and examine systematic residuals. Hu et al., *Nature Communications* (2020), modeled translation resource allocation ([10.1038/s41467-020-18948-x](https://doi.org/10.1038/s41467-020-18948-x)). |
 
-## 用 K562 演练
+## Worked example: K562 perturbations
 
-问题是为何部分生长受限的扰动出现红系 RNA 程序增强。分开测量红系功能、成熟、应激和周期。独立构建不含发现标志的参考集，检查去珠蛋白及组成校正后的结果。若只剩血红素模块，改为解释该模块。成熟参考相反时保留矛盾。两次同研究筛选只支持跨筛选复现。
+Why do some growth-limiting perturbations increase erythroid RNA expression? Measure erythroid function, maturation, stress, and cell cycle separately. Build independent reference sets that exclude discovery markers. Check whether results persist after removing globins and accounting for composition. If only heme biosynthesis persists, narrow the question to that module. Preserve evidence that conflicts with a maturation reference. Two screens from one study establish reproducibility across those screens only.
 
-- 普遍生长限制预测同等生长损失的其他扰动也出现响应。用独立 fitness 和剂量、时间可比的对照，保留未经匹配的总效应。干预后周期和应激可能是中介，匹配只做敏感性检验。
-- 早期 rRNA 生成假说与翻译受限假说最有信息量的对照，是两种实测功能不同步的扰动。先核对覆盖及测量背景；NOL11 可同时影响转录和加工，RPL/RPS 缺失也可能反馈。仅凭通路名、poly(A) RNA 或 47S 存量无法识别转录通量。留出最强基因后复核阶段效应。
-- 选择富集假说下，固定状态且起始组成与检测可比时，所需相对扩增为 [p1/(1-p1)]/[p0/(1-p0)]。p0、p1 是对照与扰动终点高状态比例。只有再假设高状态净产出不超过对照时，总相对产出才须满足 W ≤ p0/p1。用独立丰度追踪估计 W，不能用抽样细胞数代替。拒绝受限模型仍不能单凭快照证明状态转换。
+- **General growth limitation.** Other perturbations with comparable growth effects should show similar responses. Use independent fitness estimates and controls comparable in dose and timing. Retain unmatched total effects. Cell cycle and stress after treatment may be mediators, so use matching on them as a sensitivity analysis.
+- **Early rRNA production versus translation.** Seek perturbations where measured rRNA production and translation diverge. Check coverage and biological context first. NOL11 can affect both transcription and processing, and RPL/RPS perturbations can trigger feedback. Pathway labels, poly(A) RNA, and 47S abundance alone cannot identify transcriptional flux. Reassess stage effects after holding out the strongest genes.
+- **Selective enrichment.** Assume fixed states, comparable starting composition, and comparable detection. Let p0 and p1 be the endpoint fractions in the high-expression state for control and perturbed populations. The required relative expansion of high versus low cells is [p1/(1-p1)]/[p0/(1-p0)]. If high-state output also cannot exceed its control value, total relative output must satisfy W ≤ p0/p1. Estimate W from independent abundance tracking. Sampled cell counts alone cannot establish W. Rejecting this restricted model still leaves other explanations for a snapshot.
 
-## 迁移到动力学
+## Applying the same reasoning to kinetics
 
-若蛋白合成下降，先统一每细胞或浓度、分子或氨基酸通量。把核糖体总量、活跃比例与延伸速度分开。仅有总量和通量只能估计后两者乘积。用测得的生长稀释和周转参数做非稳态前向预测，留出时间段检验。若共同缩放已解释基因差异，报告它解释的范围及剩余结构，避免把短寿命蛋白的快速响应直接当作选择性翻译。
+When protein synthesis declines, harmonize per-cell and concentration measures and distinguish protein molecule flux from amino acid flux. Separate total ribosome abundance, active fraction, and elongation speed. Total abundance and amino acid flux alone identify only the product of active fraction and speed. Use measured growth dilution and turnover to predict non-steady-state trajectories. Hold out time intervals. If shared scaling explains gene-level differences, report its explanatory range and residual structure. Short-lived proteins can respond rapidly even under uniform changes in synthesis.
